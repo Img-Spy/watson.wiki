@@ -4,7 +4,9 @@ Watson is an open-source digital-forensics software able to support advanced cro
 ## GUI
 *Watson* uses case folders (or workspaces), which contain overall information of a specific case. The first time the application is started, the user must select the workspace to work. 
 
-![select-case.png](/Img-Spy/watson/blob/master/img/select-case.png)
+<p align="center">
+  <img alt="select-case" src="/Img-Spy/watson/blob/master/img/select-case.png"/></br>
+</p>
 
 Once it is selected, it creates a folder called *.settings* inside the workspace where all the project configuration is stored. Next time the user selects this workspace, the state will be retrieved using this configuration.
 
