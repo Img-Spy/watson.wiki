@@ -1,2 +1,5 @@
 - [Watson](./Home)
-  - [GUI](./GUI)
+  - [GUI](./pages/gui)
+- [Development](./pages/development)
+  - [Plugins](./pages/plugins)
+  - [Constribution](./pages/contribution)
