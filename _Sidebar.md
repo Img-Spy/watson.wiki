@@ -2,4 +2,4 @@
   - [GUI](./gui)
 - [Development](./development)
   - [Plugins](./plugins)
-  - [Constribution](./contribution)
+  - [Contribution](./contribution)
