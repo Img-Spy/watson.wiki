@@ -1,82 +1,18 @@
 # Watson
+
+## What is Watson?
 Watson is an open-source digital-forensics software able to support advanced cross-source analysis of digital evidence. Other programs are very focused on solving a specific problem or gathering a concrete type of artifact. Watson includes an easy way to incorporate add plugins, which eases the incorporation of new functionalities to process different data sources.
 
-By default, three plugins are provided: [Explorer](gui/#Explorer), [Timeline](gui.md/#Timeline) and [Search](gui/#Search)
+## What does Watson?
 
+Watson does what its plugins do. By default, it comes with three plugins: [Explorer](gui/#Explorer), [Timeline](gui.md/#Timeline) and [Search](gui/#Search). With those plugins it can perform a complete computer forensics analysis using *The SleuthKit*.
 
-## Plugins
-*Watson* is a generic digital forensic tool so, in order let the application be
-general enough, all the digital forensic functionalities are implemented through
-plugins. Plugins are intended to extend specific functionalities of software,
-hence, *Watson* without plugins only defines an empty window.
+**Explorer** is able to list the partitions of a disk image, compute its hash, and list the files contained in a partition without modifying any single bit of the image. This last functionality allows to preserve the chain of custody while analysing the source.
 
-### Plugin Interface
-The plugin interface is defined in *watson-core* module and it has three
-read-only fields: info, view and workers. 
+Timelines are a way to easily identify the user activity. Using this information, investigators can check which files were modified, created, accessed or even deleted when the fraudulent activity was performed. **Timeline** is a plugin that generates timelines from a disk image.
 
-```typescript
-export interface Plugin<State = any> {
-    readonly info: PluginInfo;
-    readonly view: PluginView<State>;
-    readonly workers: PluginWorkers;
-}
-```
+Finally, **Search** is an application that looks for a specific string inside a disk image. It will identify with was the file containing this string and its place inside the file (character number).
 
-The first is called info and it contains general information of the plugin. Up 
-to now, it only contains the name and is used to identify the plugin so it must 
-be unique.
+## May I develop my own plugin?
 
-*View*, the second one, is an object that it is loaded by the renderer 
-process to extend the user interface. It can be extended by adding 
-applications, redux modules and epics. Plugins can also dispatch  redux actions 
-once they are loaded using a callback function defined inside this field. All 
-applications appear in the application bar (left vertical bar) and are defined 
-using React.
-
-The last one is *workers*. It contains functions that will be executed 
-inside the workers process. Applications defined in *view* will call 
-those procedures using *watson-api*.
-
-Inside the package.json of the plugin, a field *watson* must be defined. 
-It will contain a three fields: *name*, *view* and *workers*.
-
-*Name* must be unique and is the plugin identifier. It is mapped inside 
-the field *info.name* from the *plugin interface*.
-
-*View* and *workers* are optional. They are unix paths that relative to the 
-plugin's distribution folder. This files must export a function that receive an
-object of type *PluginViewBuilder* and *PluginWorkersBuilder* respectively. They
-must be used to create the fields *view* and *workers* from the 
-*plugin interface* defined before.
-
-It is very important to notice that the application has two different runtimes. 
-Accordingly, two different files must be provided, and they will only be loaded 
-when its respective *plugin interface* field is retrieved. 
-
-### Plugin folder structure
-The recommended folder structure for plugins is:
-
-+ **public** Contains the files that may be used by other plugins to extend
-    this plugin functionalities.
-    + **modules** Redux dynamic modules associated to this plugin.
-    + **state** State TypeScript interface.
-    + **worker-info** Identifier to be able to call this plugin workers
-        functions. 
-    + **...** Other public folders
-
-+ **private** Contains the files that can not be used by other plugins.
-    + **view** Contains the plugin view elements.          
-    + **workers** Contains the definition of functions to be executed in
-        background. The digital forensic functions are placed here.
-
-+ **dist** Plugin result to be added into plugins folder 
-    + **js** Contains the JavaScript distribution files.
-	    + **(plugin name)-view.js** View plugin bundle.
-	    + **(plugin name)-workers.js** Workers plugin bundle.
-	+ **...** Other folders with resources.
-	+ **package.json** A copy of the package json of the plugin.
-
-+ **rollup.config.js** Rollup configuration to create the plugin bundle.
-+ **tsconfig.json** TypeScript build configurations.
-+ **tslint.json** TypeScript lint configurations.
-+ **package.json**
+For sure! You can find interesting information in the [plugins section](./plugins).
