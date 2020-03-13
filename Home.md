@@ -5,7 +5,7 @@ Watson is an open-source digital-forensics software able to support advanced cro
 
 ## What does Watson?
 
-Watson does what its plugins do. By default, it comes with three plugins: [Explorer](gui/#Explorer), [Timeline](gui.md/#Timeline) and [Search](gui/#Search). With those plugins it can perform a complete computer forensics analysis using *The SleuthKit*.
+Watson does what its plugins do. By default, it comes with three plugins: **Explorer**, **Timeline** and **Search**. With those plugins it can perform a complete computer forensics analysis using *The SleuthKit*.
 
 **Explorer** is able to list the partitions of a disk image, compute its hash, and list the files contained in a partition without modifying any single bit of the image. This last functionality allows to preserve the chain of custody while analysing the source.
 
