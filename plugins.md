@@ -1,11 +1,15 @@
-
-## Plugins
+# Plugins
 *Watson* is a generic digital forensic tool so, in order let the application be
 general enough, all the digital forensic functionalities are implemented through
 plugins. Plugins are intended to extend specific functionalities of software,
 hence, *Watson* without plugins only defines an empty window.
 
-### Plugin Interface
+**Table of contents:**
+- [Plugins](#plugins)
+  - [Plugin Interface](#plugin-interface)
+  - [Plugin folder structure](#plugin-folder-structure)
+
+## Plugin Interface
 The plugin interface is defined in *watson-core* module and it has three
 read-only fields: info, view and workers.
 
@@ -48,7 +52,7 @@ It is very important to notice that the application has two different runtimes.
 Accordingly, two different files must be provided, and they will only be loaded
 when its respective *plugin interface* field is retrieved.
 
-### Plugin folder structure
+## Plugin folder structure
 The recommended folder structure for plugins is:
 
 + **public** Contains the files that may be used by other plugins to extend

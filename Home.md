@@ -1,5 +1,11 @@
 # Watson
 
+**Table of contents:**
+- [Watson](#watson)
+  - [What is Watson?](#what-is-watson)
+  - [What does Watson?](#what-does-watson)
+  - [May I develop my own plugin?](#may-i-develop-my-own-plugin)
+
 ## What is Watson?
 Watson is an open-source digital-forensics software able to support advanced cross-source analysis of digital evidence. Other programs are very focused on solving a specific problem or gathering a concrete type of artifact. Watson includes an easy way to incorporate add plugins, which eases the incorporation of new functionalities to process different data sources.
 

@@ -1,6 +1,6 @@
 # Graphical User Interface (GUI)
 
-Table of contents:
+**Table of contents**
 <!-- TOC -->
 - [Graphical User Interface (GUI)](#graphical-user-interface-gui)
   - [Watson startup](#watson-startup)
